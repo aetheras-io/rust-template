@@ -1,22 +1,26 @@
 use super::claims::AuthenticatedClaims;
-use crate::{
-    graphql::{MutationRoot, QueryRoot},
-    opts::Encoder,
-};
+use crate::graphql::{MutationRoot, QueryRoot};
 
-use async_graphql::{
-    Data, EmptySubscription, Schema, ServerError,
-    http::{ALL_WEBSOCKET_PROTOCOLS, GraphiQLSource},
-};
+use async_graphql::{Data, EmptySubscription, Schema, ServerError, http::ALL_WEBSOCKET_PROTOCOLS};
 use async_graphql_axum::{GraphQLProtocol, GraphQLRequest, GraphQLResponse, GraphQLWebSocket};
 use axum::{
     Router,
     extract::{State, WebSocketUpgrade},
-    http::header::AUTHORIZATION,
-    response::{Html, IntoResponse, Response},
-    routing::{get, post},
+    response::Response,
+    routing::post,
 };
 use tracing::instrument;
+
+#[cfg(debug_assertions)]
+use {
+    crate::opts::Encoder,
+    async_graphql::http::GraphiQLSource,
+    axum::{
+        http::header::AUTHORIZATION,
+        response::{Html, IntoResponse},
+        routing::get,
+    },
+};
 
 pub fn routes() -> Router<crate::api::state::AppState> {
     base_routes().merge(dev_routes())
@@ -109,6 +113,7 @@ async fn graphql_ws_handler(
         })
 }
 
+#[cfg(debug_assertions)]
 async fn graphiql(State(encoder): State<Encoder>) -> impl IntoResponse {
     use atb_fixtures_utils::ALICE;
     use atb_types::Duration;
@@ -126,6 +131,7 @@ async fn graphiql(State(encoder): State<Encoder>) -> impl IntoResponse {
     )
 }
 
+#[cfg(debug_assertions)]
 async fn graphql_handler_no_auth(
     State(schema): State<Schema<QueryRoot, MutationRoot, EmptySubscription>>,
     req: GraphQLRequest,

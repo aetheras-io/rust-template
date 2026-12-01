@@ -7,8 +7,7 @@ version = "0.1.0"
 authors = ["{{author}} <{{email}}>"]
 repository = "https://github.com/{{org}}/{{ project-name | kebab_case }}"
 edition = "2024"
-rust-version = "1.94"
-publish = false
+rust-version = "1.100.0"
 
 [workspace.dependencies]
 atb-types = { version = "2.1.0", features = [
@@ -20,24 +19,21 @@ atb-fixtures-utils = { version = "2.1.0", features = [
 ] }
 atb-logging = "2.1.0"
 
-temporalio-client = "1.1.0"
-temporalio-common = "1.1.0"
-temporalio-macros = "1.1.0"
-temporalio-sdk = "1.1.0"
-temporalio-workflow = "1.1.0"
+temporalio-client = "1.3.0"
+temporalio-common = "1.3.0"
+temporalio-macros = "1.3.0"
+temporalio-sdk = "1.3.0"
+temporalio-workflow = "1.3.0"
 
-strum = { version = "0.28.0", features = ["derive"] }
-num_enum = { version = "0.7.6" }
 tracing = { version = "0.1.44" }
-anyhow = { version = "1.0.104" }
+anyhow = { version = "1.0.105" }
 thiserror = { version = "2.0.21" }
 serde = { version = "1.0.229" }
 serde_json = { version = "1.0.154" }
 chrono = { version = "0.4.45", features = ["serde"] }
-uuid = { version = "1.28.0", features = ["serde", "v4"] }
-cfg-if = { version = "1.0.5" }
+uuid = { version = "1.29.3", features = ["serde", "v4"] }
 once_cell = { version = "1.21.4" }
-rand = { version = "0.10.3" }
+rand = { version = "0.10.4" }
 base64 = { version = "0.23.1" }
 reqwest = { version = "0.13.5", default-features = false, features = [
   "socks",
@@ -45,7 +41,7 @@ reqwest = { version = "0.13.5", default-features = false, features = [
   "json",
   "rustls",
 ] }
-tokio = { version = "1.53.2", features = [
+tokio = { version = "1.54.1", features = [
   "signal",
   "rt-multi-thread",
   "net",
@@ -53,7 +49,7 @@ tokio = { version = "1.53.2", features = [
   "macros",
   "sync",
 ] }
-sqlx = { version = "0.9.0", default-features = false, features = [
+sqlx = { version = "0.9.1", default-features = false, features = [
   "runtime-tokio",
   "tls-rustls-ring-webpki",
   "macros",
@@ -80,11 +76,4 @@ sea-query-sqlx = { version = "0.9.1", default-features = false, features = [
   "with-chrono",
   "with-uuid",
 ] }
-ipnetwork = "0.21.1"
 futures = "0.3.34"
-futures-channel = { version = "0.3.34" }
-futures-util = "0.3.34"
-regex = { version = "1.13.1" }
-rust_decimal = { version = "1.43.0", features = [
-  "serde-with-arbitrary-precision",
-] }
